@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111e35">
+  <meta name="description" content="Douze découvertes à travers six cultures vécues au Québec et au Canada. Un carnet culturel de Chenhe et Henry.">
+  <title>Expo culturelle · Chenhe et Henry</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="fact-images.js"></script>
+  <script defer src="phonk-player.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#galerie">Aller à l’exposition</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">✳</span> Carnet CCQ</a>
+      <nav aria-label="Navigation principale">
+        <a href="#galerie">L’exposition</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Culture et citoyenneté québécoise</p>
+          <h1 id="site-title">Expo<br><em>culturelle.</em></h1>
+          <p class="hero-description">De la voix de Céline Dion aux rues de Wendake, douze découvertes sur les cultures qui se croisent au Québec et au Canada.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#galerie">Explorer le carnet</a>
+            <button class="button button-ghost" id="start-presentation" type="button" hidden>Mode présentation</button>
+          </div>
+          <p class="byline">Par Chenhe et Henry</p>
+        </div>
+        <figure class="hero-art">
+          <img src="assets/montreal.webp" width="1350" height="900" alt="Collage illustré de Montréal et du fleuve Saint-Laurent à la tombée du jour" fetchpriority="high">
+          <figcaption>Montréal et le Saint-Laurent · Illustration</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap gallery" id="galerie" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <h2 id="gallery-title">Six cultures à explorer</h2>
+        <p>Ouvre une page pour découvrir les deux sujets d’une culture, leur place ici et les raisons pour lesquelles on les a retenus.</p>
+      </div>
+      <div id="category-grid" class="category-grid"></div>
+      <noscript><p>Active JavaScript pour ouvrir les fiches et afficher leurs sources.</p></noscript>
+    </section>
+
+    <section class="reflection" aria-labelledby="reflection-title">
+      <div class="wrap reflection-inner">
+        <p class="eyebrow">Question pour le kiosque</p>
+        <h2 id="reflection-title">Qu’est-ce qui fait qu’une culture devient « d’ici »?</h2>
+        <p>Pour Gérard Bouchard, l’interculturalisme mise sur les échanges et la construction d’une culture commune qui respecte la diversité. Dans le carnet, des traditions se transmettent, des recettes se rencontrent et des œuvres voyagent. Quel exemple montre le mieux ce lien?</p>
+        <a href="https://lawjournal.mcgill.ca/article/quest-ce-que-linterculturalisme/" target="_blank" rel="noopener noreferrer">Lire Gérard Bouchard sur l’interculturalisme</a>
+      </div>
+    </section>
+
+    <section id="sources" class="wrap sources" aria-labelledby="sources-title">
+      <div class="section-heading">
+        <h2 id="sources-title">Médiagraphie</h2>
+        <p>Références regroupées par sujet. Pages consultées le 5 décembre 2026.</p>
+      </div>
+      <div id="source-groups" class="source-groups"></div>
+      <details class="source-group">
+        <summary>Interculturalisme, illustration et aide à la rédaction</summary>
+        <ul>
+          <li><a href="https://lawjournal.mcgill.ca/article/quest-ce-que-linterculturalisme/" target="_blank" rel="noopener noreferrer">BOUCHARD, Gérard. « Qu’est-ce que l’interculturalisme? » <cite>Revue de droit de McGill</cite>, vol. 56, n° 2, 2011.</a></li>
+          <li>OPENAI. Codex et ImageGen, 5 décembre 2026. Aide à la recherche, à la reformulation des notes, au développement du site et à la création de l’illustration de couverture.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Expo culturelle · Chenhe et Henry</span>
+      <a href="#accueil">Retour en haut</a>
+    </div>
+  </footer>
+
+</body>
+</html>
