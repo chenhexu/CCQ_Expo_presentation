@@ -12,7 +12,7 @@ The character cutout was made with built-in ImageGen. The edit brief was to isol
 
 ## Vercel
 
-Run `vercel` from the `website` folder to create a preview, then run `vercel --prod` for the shareable production site. If importing a Git repository through Vercel, set **Root Directory** to `website`. The Framework Preset is **Other** and the output directory is `public`. No build command or dependencies are required.
+When importing the GitHub repository in Vercel, leave **Root Directory** at the repository root. The [root configuration](../vercel.json) serves `website/public` directly. The configuration in this folder also supports projects already linked with `website` as their root.
 
 Original school documents and reference media are grouped in `../project-materials/`, outside the deployment directory. The site uses its own optimized copies in `public/assets/`.
 

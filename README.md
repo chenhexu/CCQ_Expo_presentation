@@ -4,7 +4,7 @@ A French-language interactive website for the Culture et citoyenneté québécoi
 
 ## Website
 
-The static site is in [`website/`](website/). To deploy it with Vercel, set the project root to `website`. It uses the `Other` framework preset, the `public` output directory, and no build command.
+The static site is in [`website/public/`](website/public/). To deploy it, import this GitHub repository in Vercel and leave **Root Directory** at its default, the repository root. [`vercel.json`](vercel.json) serves `website/public` directly with the **Other** framework preset and skips installation and build.
 
 ## Project materials
 
