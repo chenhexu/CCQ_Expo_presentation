@@ -194,13 +194,44 @@ function sourceLink([label, url]) {
   return link;
 }
 
+const referenceCollator = new Intl.Collator("fr-CA", { sensitivity: "base", ignorePunctuation: true });
+const originalConsultation = "5 décembre 2026";
+
 function sourceList(sources) {
-  const list = element("ul");
-  sources.forEach((source) => {
-    const item = element("li");
-    item.append(sourceLink(source));
+  const list = element("ul", "", "reference-list");
+  list.setAttribute("role", "list");
+  const sorted = [...sources].sort(([authorA, titleA], [authorB, titleB]) =>
+    referenceCollator.compare(authorA, authorB) || referenceCollator.compare(titleA, titleB));
+  for (const [author, title, url, reference = {}] of sorted) {
+    const { kind = "sites", publication, details, date, format, license, licenseUrl } = reference;
+    const item = element("li", "", "reference-entry");
+    if (author.endsWith(" et al.")) {
+      item.append(author.slice(0, -6), element("i", "et al."), " ");
+    } else {
+      item.append(`${author}. `);
+    }
+    if (publication) {
+      item.append(`« ${title} », `, element("cite", publication));
+    } else {
+      item.append(element("cite", title));
+    }
+    if (format) item.append(`, [${format}]`);
+    if (details) item.append(`, ${details}`);
+    if (date || kind === "documents") item.append(`, ${date ?? "[s.d.]"}`);
+    if (url) {
+      if (kind === "sites" || kind === "periodicals") item.append(", [En ligne]");
+      item.append(", ", sourceLink([url, url]), ` (Page consultée le ${reference.consulted ?? originalConsultation})`);
+    } else {
+      item.append(".");
+    }
+    if (license) {
+      const credit = element("span", "", "reference-license");
+      const label = license === "Public domain" ? "Domaine public" : license;
+      credit.append(licenseUrl ? sourceLink([label, licenseUrl]) : label);
+      item.append(credit);
+    }
     list.append(item);
-  });
+  }
   return list;
 }
 
@@ -260,14 +291,46 @@ function anchor(label, href, className) {
   return link;
 }
 
-function imageCredit(photo) {
-  const credit = element("span", "", "photo-credit");
-  const license = photo.license === "Public domain" ? "Domaine public" : photo.license;
-  credit.append(sourceLink([photo.author || "Wikimedia Commons", photo.source]), " · ");
-  if (photo.licenseUrl) credit.append(sourceLink([license, photo.licenseUrl]));
-  else credit.append(license);
-  credit.append(" · Image redimensionnée");
-  return credit;
+function imageReference(photo) {
+  const numbers = new Intl.NumberFormat("fr-CA");
+  const commons = photo.source?.startsWith("https://commons.wikimedia.org/");
+  const details = [
+    "image numérique",
+    photo.width && photo.height ? `${numbers.format(photo.width)} × ${numbers.format(photo.height)} pixels` : "",
+    photo.date || "[s.d.]",
+    photo.collection || (commons ? "Wikimedia Commons" : ""),
+    photo.fromDeck ? "image du diaporama de Henry" : "",
+  ].filter(Boolean).join(", ");
+  return [photo.author || "[ANONYME]", photo.caption.replace(/\.$/, ""), photo.source, {
+    kind: "images",
+    details,
+    consulted: photo.consulted || (photo.fromDeck ? "6 décembre 2026" : undefined),
+    license: photo.license,
+    licenseUrl: photo.licenseUrl,
+  }];
+}
+
+function renderMediagraphy() {
+  const references = [
+    ...topics.flatMap((topic) => topic.sources),
+    ...window.expo.otherReferences,
+    ...Object.values(factImages).map(imageReference),
+  ];
+  const kinds = [
+    ["periodicals", "Périodiques"],
+    ["sites", "Sites Internet"],
+    ["documents", "Documents numérisés"],
+    ["audiovisual", "Documents audiovisuels"],
+    ["images", "Images, illustrations et photographies"],
+    ["tools", "Outils d’intelligence artificielle"],
+  ];
+  const groups = document.querySelector("#source-groups");
+  for (const [kind, title] of kinds) {
+    const entries = references.filter((reference) => (reference[3]?.kind ?? "sites") === kind);
+    const section = element("section", "", "reference-group");
+    section.append(element("h3", `${groups.childElementCount + 1}. ${title}`), sourceList(entries));
+    groups.append(section);
+  }
 }
 
 function photoImage(photo, className) {
@@ -678,18 +741,37 @@ function religionScene(intro, photo, image) {
 function buildGenesisScene(intro) {
   intro.classList.add("alternative-intro", "genesis-intro");
   const rig = element("div", "", "genesis-rig");
-  const car = element("img", "", "genesis-car");
-  car.src = assetDirectory + "alternative/genesis-g90.png";
-  car.alt = "Illustration d’une Genesis G90 verte sur une route en forêt.";
-  car.width = 1774;
-  car.height = 887;
-  car.decoding = "async";
-  rig.append(element("div", "", "genesis-road-glow"), car);
+  rig.setAttribute("role", "img");
+  rig.setAttribute("aria-label", "Illustration d’une Genesis G90 verte sur une route en forêt.");
+  const carPoses = [
+    ["approach", "genesis-g90-approach.webp"],
+    ["gentle", "genesis-g90-gentle.webp"],
+    ["pivot", "genesis-g90.png"],
+  ];
+  const roadLight = element("div", "", "genesis-road-glow");
+  const shadow = element("div", "", "genesis-contact-shadow");
+  const suspension = element("div", "", "genesis-suspension");
+  const animateDrive = !reduceMotion.matches;
+  const frames = carPoses.map(([pose, file]) => {
+    const frame = element("div", "", `genesis-car genesis-car-${pose}`);
+    const image = element("img");
+    image.alt = "";
+    image.decoding = "async";
+    if (pose === "pivot" || animateDrive) image.src = assetDirectory + "alternative/" + file;
+    frame.append(image);
+    if (animateDrive) {
+      const wheelMotion = element("div", "", "genesis-wheel-motion");
+      wheelMotion.setAttribute("aria-hidden", "true");
+      wheelMotion.append(image.cloneNode());
+      frame.append(wheelMotion);
+    }
+    return frame;
+  });
+  suspension.append(...frames);
   for (const side of ["near", "far"]) {
-    const lamp = element("span", "", `genesis-lamp genesis-lamp-${side}`);
-    lamp.setAttribute("aria-hidden", "true");
-    rig.append(lamp);
+    suspension.append(element("span", "", `genesis-headlight genesis-headlight-${side}`));
   }
+  rig.append(roadLight, shadow, suspension);
 
   const particles = element("div", "", "genesis-particles");
   particles.setAttribute("aria-hidden", "true");
@@ -706,11 +788,21 @@ function buildGenesisScene(intro) {
   }
   intro.append(rig, particles);
 
-  if (!reduceMotion.matches) {
+  if (animateDrive) {
+    intro.classList.add("is-drive-pending");
+    const ready = Promise.all(frames.map((frame) => frame.firstElementChild.decode())).then(() => true, () => false);
+    ready.then((canAnimate) => {
+      if (!canAnimate) intro.classList.remove("is-drive-pending");
+    });
     const observer = new IntersectionObserver(([entry]) => {
       intro.classList.toggle("is-live", entry.isIntersecting);
       if (entry.isIntersecting) {
-        car.decode().then(() => intro.classList.add("is-in-view"), () => {});
+        ready.then((canAnimate) => {
+          if (canAnimate && intro.isConnected && intro.classList.contains("is-live")) {
+            intro.classList.add("is-in-view");
+            intro.classList.remove("is-drive-pending");
+          }
+        });
       } else if (!intro.isConnected) {
         observer.disconnect();
       }
@@ -869,7 +961,10 @@ function renderTopic(container, topic, titleId, includeOral) {
   connection.append(element("h3", "Au Québec et au Canada"), element("p", topic.local));
 
   const personal = element("aside", "", "topic-personal");
-  personal.append(element("h3", `Lien personnel · ${topic.author}`), element("p", topic.personal));
+  personal.append(element("h3", `Lien personnel · ${topic.author}`));
+  for (const paragraph of [topic.personal].flat()) {
+    personal.append(element("p", paragraph));
+  }
 
   const lead = topic.id === "phonk" ? phonkStage(intro) : intro;
   const heritageDetail = topic.id === "katajjaniq"
@@ -1101,26 +1196,6 @@ if (pageCategory) {
   renderCategoryPage(pageCategory, entries);
 } else {
   renderGallery();
-  const sourceGroups = document.querySelector("#source-groups");
-  topics.forEach((topic) => {
-    sourceGroups.append(disclosure(topic.title, sourceList(topic.sources), "source-group"));
-  });
-  const photos = Object.values(factImages);
-  if (photos.length) {
-    const credits = element("ul");
-    photos.forEach((photo) => {
-      const item = element("li");
-      item.append(element("p", photo.caption), imageCredit(photo));
-      credits.append(item);
-    });
-    const logoCredit = element("li");
-    logoCredit.append(sourceLink(["Logo Grand Theft Auto VI, Rockstar Games", "https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_VI_logo_(with_gradient).svg"]));
-    credits.append(logoCredit);
-    const phonkCredit = element("li");
-    phonkCredit.textContent = "Pochettes, extrait vidéo et pistes audio fournis pour l’expo. Illustration du personnage adaptée de la référence fournie.";
-    credits.append(phonkCredit);
-    const photoSources = disclosure("Crédits des images", credits, "source-group image-sources");
-    sourceGroups.after(photoSources);
-  }
+  renderMediagraphy();
   setupPresentation(topics);
 }

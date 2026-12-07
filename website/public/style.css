@@ -148,11 +148,28 @@ body[data-category="masse"] .culture-hero p { color: #c5cbd0; }
 .reflection h2 { max-width: 20ch; }
 .reflection p:not(.eyebrow) { color: #deebff; max-width: 67ch; font-size: 1.075rem; }
 .reflection a { color: #fce19e; justify-self: start; }
-.source-groups { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1rem; align-items: start; margin-bottom: .55rem; }
-.source-group { background: white; border: 1px solid var(--line); border-radius: .6rem; }
-.source-group summary, .topic-extra summary { display: flex; align-items: baseline; gap: .5rem; cursor: pointer; padding: .75rem 1rem; font-weight: 720; }
-:is(.source-group, .topic-extra) summary::-webkit-details-marker { display: none; }
-:is(.source-group, .topic-extra) summary::before {
+.sources .section-heading { text-align: center; }
+.source-groups { max-width: 78ch; margin: 2rem auto 0; }
+.reference-group + .reference-group { margin-top: 2rem; }
+.reference-group h3 { margin-block-end: 1rem; }
+.reference-list {
+  --reference-indent: clamp(1.35rem, 4vw, 3rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.reference-entry {
+  padding-inline-start: var(--reference-indent);
+  text-indent: calc(-1 * var(--reference-indent));
+  line-height: 1.3;
+}
+.reference-entry + .reference-entry { margin-top: 1lh; }
+.reference-entry cite { font-style: italic; }
+.reference-license { display: block; text-indent: 0; color: var(--quiet); font-size: .85em; }
+.topic-extra summary { display: flex; align-items: baseline; gap: .5rem; cursor: pointer; padding: .75rem 1rem; font-weight: 720; }
+.topic-extra summary::-webkit-details-marker { display: none; }
+.topic-extra summary::before {
   content: "";
   flex: 0 0 .42rem;
   aspect-ratio: 1;
@@ -160,15 +177,12 @@ body[data-category="masse"] .culture-hero p { color: #c5cbd0; }
   border-bottom: 2px solid currentColor;
   rotate: -45deg;
 }
-:is(.source-group, .topic-extra)[open]:not([data-closing]) > summary::before { rotate: 45deg; }
-.source-group summary:hover, .topic-extra summary:hover { color: var(--accent, #234c8f); }
+.topic-extra[open]:not([data-closing]) > summary::before { rotate: 45deg; }
+.topic-extra summary:hover { color: var(--accent, #234c8f); }
 .disclosure-panel { overflow: clip; }
 .disclosure-content { display: flow-root; }
-.source-group ul, .topic-extra ul { margin: .15rem 0 .9rem; padding: 0 1rem 0 2.1rem; overflow-wrap: anywhere; }
-.source-group li + li, .topic-extra li + li { margin-top: .5rem; }
-.source-group a, .topic-extra a { color: #234c8f; }
-.image-sources { margin-bottom: .55rem; }
-.image-sources li + li { margin-top: .75rem; }
+.topic-extra .reference-list { padding: .15rem 1rem .9rem; }
+.sources a, .topic-extra a { color: #234c8f; }
 .footer { border-top: 1px solid var(--line); color: var(--quiet); }
 .footer-inner { padding-block: .75rem; }
 
@@ -346,6 +360,7 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 .fact-button:hover { border-color: var(--accent); background: var(--tint); }
 .fact-print { display: none; }
 .topic-personal { border-inline-start: .25rem solid var(--accent); padding: .55rem .85rem; background: var(--tint); }
+.topic-personal p + p { margin-block-start: .65rem; }
 .topic-connection p, .facts-list p { color: var(--quiet); }
 .topic-extra { border: 1px solid var(--line); border-radius: .6rem; }
 .topic-extra p { padding: 0 1rem .85rem; }
@@ -361,8 +376,6 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 .fact-photo-crop img { position: absolute; left: 0; max-height: none; }
 .fact-figure figcaption { background: var(--fact-morph-paper, white); padding: .45rem .65rem; font-size: .87rem; }
 .fact-figure figcaption a { color: var(--accent); }
-.photo-credit { font-size: .83rem; color: var(--quiet); overflow-wrap: anywhere; }
-.photo-credit a { color: #234c8f; }
 
 @media screen {
   [data-topic="celine"] {
@@ -1079,7 +1092,13 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
   .alternative-intro h2 { font-size: clamp(3.3rem, 8vw, 7rem); }
   .alternative-intro .topic-tagline { max-width: 30ch; }
   .genesis-intro {
+    --drive-duration: 3.7s;
+    --drive-start-x: 69%;
+    --drive-start-y: 56%;
+    --drive-end-x: 68%;
+    --drive-end-y: 88%;
     grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
     background:
       linear-gradient(90deg, #07130de8 0%, #0b1b12bf 26%, transparent 65%),
       linear-gradient(0deg, #08160db0, transparent 53%),
@@ -1090,64 +1109,121 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
   .genesis-rig {
     position: absolute;
     z-index: 1;
-    right: 1.7%;
-    bottom: 12%;
+    left: var(--drive-end-x);
+    top: var(--drive-end-y);
     width: 62%;
     aspect-ratio: 2 / 1;
-    transform-origin: 57% 91%;
+    transform-origin: 58% 100%;
+    transform: translate(-58%, -100%);
+    pointer-events: none;
+  }
+  .genesis-suspension {
+    position: absolute;
+    inset: 0;
+    transform-origin: 61% 90%;
   }
   .genesis-car {
-    position: relative;
-    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 .75rem .55rem #000b);
+    opacity: 0;
+    filter: brightness(.90) saturate(.86);
+  }
+  .genesis-car img { display: block; width: 100%; height: auto; }
+  .genesis-wheel-motion {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    mask-image:
+      radial-gradient(ellipse var(--near-rim-size) at var(--near-rim), #000 54%, transparent 100%),
+      radial-gradient(ellipse 2.8% 13% at var(--rear-rim), #000 48%, transparent 100%);
+  }
+  .genesis-wheel-motion img { filter: blur(clamp(1px, .2vw, 3px)); }
+  .genesis-car-pivot { opacity: 1; }
+  /* Align the tires across the different transparent margins and camera angles. */
+  .genesis-car-approach {
+    width: 80%; left: 10%; bottom: -3.5%;
+    --near-rim: 9% 90%; --near-rim-size: 2.5% 7%;
+    --rear-rim: 91% 91%;
+  }
+  .genesis-car-gentle {
+    width: 92%; left: 3%; bottom: -.7%;
+    --near-rim: 26% 75%; --near-rim-size: 3.2% 17%;
+    --rear-rim: 6% 69%;
+  }
+  .genesis-car-pivot {
+    --near-rim: 21% 74%; --near-rim-size: 3.2% 18%;
+    --rear-rim: 5% 67%;
+  }
+  .genesis-contact-shadow {
+    position: absolute;
+    inset: 86% 0 -3% 0;
+    background:
+      radial-gradient(ellipse 25% 24% at 34% 77%, #010402e8, transparent 96%),
+      radial-gradient(ellipse 22% 22% at 76% 72%, #010402be, transparent 96%),
+      radial-gradient(ellipse 49% 50% at 49% 50%, #020704e6, #040b0888 52%, transparent 100%);
+    filter: blur(clamp(1px, .32vw, 5px));
   }
   .genesis-road-glow {
     position: absolute;
-    left: 31%;
-    right: -38%;
-    top: 78%;
-    bottom: -42%;
+    inset: 66% -16% -45% 10%;
     background:
-      radial-gradient(ellipse at 47% 52%, #ddeba77a, transparent 62%),
-      radial-gradient(ellipse at 77% 58%, #f8f4c646, transparent 62%);
-    transform: rotate(-3deg);
+      radial-gradient(ellipse 24% 33% at 33% 57%, #f7edbb69 0%, #dbd8ac29 44%, transparent 100%),
+      radial-gradient(ellipse 20% 34% at 74% 61%, #ffedb65e 0%, #d5d6a122 47%, transparent 100%);
     mix-blend-mode: screen;
-    pointer-events: none;
+    transform-origin: 45% 30%;
   }
-  .genesis-lamp {
+  .genesis-headlight {
     position: absolute;
-    inset: 51% auto auto var(--lamp-x);
-    width: var(--beam-width);
-    height: 46%;
-    transform: translateY(-50%) rotate(var(--beam-angle));
-    transform-origin: left center;
+    z-index: 1;
+    left: var(--lamp-pivot-x);
+    top: 51%;
+    width: 40%;
+    height: 68%;
     mix-blend-mode: screen;
-    pointer-events: none;
   }
-  .genesis-lamp-near { --lamp-x: 32.5%; --beam-width: 87%; --beam-angle: 19deg; }
-  .genesis-lamp-far { --lamp-x: 90.5%; --beam-width: 60%; --beam-angle: 29deg; }
-  .genesis-lamp::before {
+  .genesis-headlight-near {
+    --lamp-front-x: 23%;
+    --lamp-gentle-x: 36.5%;
+    --lamp-gentle-y: 57%;
+    --lamp-pivot-x: 32.5%;
+    --lamp-intensity: 1;
+  }
+  .genesis-headlight-far {
+    --lamp-front-x: 76%;
+    --lamp-gentle-x: 83%;
+    --lamp-gentle-y: 57%;
+    --lamp-pivot-x: 90.5%;
+    --lamp-intensity: .73;
+  }
+  .genesis-headlight::before,
+  .genesis-headlight::after {
     content: "";
     position: absolute;
-    inset: 0;
-    clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 52%);
-    background:
-      linear-gradient(90deg, #ffffd5cc, #eef4b972 33%, #e4f28d30 71%, transparent),
-      radial-gradient(ellipse at 0 50%, #ffffdaad, transparent 82%);
-    mask-image: linear-gradient(180deg, transparent, #000 43%, #000 57%, transparent);
-    filter: blur(1.25px);
-  }
-  .genesis-lamp::after {
-    content: "";
-    position: absolute;
-    width: 13%;
-    aspect-ratio: 1;
-    top: 50%;
     left: 0;
-    translate: -50% -50%;
-    background: radial-gradient(circle, #fffbd3b5, #f6ffb842 33%, transparent 67%);
+    top: 0;
+  }
+  .genesis-headlight::before {
+    width: 142%;
+    height: 100%;
+    background: conic-gradient(from 71deg at 0 50%,
+      transparent, #f8f2d268 12deg, #fff8d985 18deg, #e1ecd340 27deg, transparent 38deg);
+    mask-image: linear-gradient(90deg, #000, #000c 24%, transparent 94%);
+    filter: blur(clamp(3px, 1.15vw, 15px));
+    transform-origin: 0 50%;
+    transform: translateY(-50%) rotate(29deg);
+    opacity: calc(var(--lamp-intensity) * .32);
+  }
+  .genesis-headlight::after {
+    width: 124%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(-9deg) scale(.66);
+    background:
+      url("assets/alternative/genesis-headlight-flare.svg") center / contain no-repeat,
+      radial-gradient(ellipse at center, #fffef5 0%, #fff4cfa1 7%, #fff8e035 19%, transparent 50%);
+    opacity: calc(var(--lamp-intensity) * .33);
   }
   .genesis-particles { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
   .genesis-firefly {
@@ -1557,20 +1633,105 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
   }
-  .genesis-intro.is-in-view .genesis-rig { animation: genesis-approach 2.35s cubic-bezier(.27,.62,.22,1) both; }
-  .genesis-intro.is-in-view :is(.genesis-road-glow, .genesis-lamp) { animation: genesis-illumination 2.35s ease-out both; }
+  .genesis-intro.is-drive-pending .genesis-rig {
+    left: var(--drive-start-x);
+    top: var(--drive-start-y);
+    transform: translate(-58%, -100%) scale(.16);
+  }
+  .genesis-intro.is-drive-pending .genesis-car-approach { opacity: 1; }
+  .genesis-intro.is-drive-pending .genesis-car-pivot { opacity: 0; }
+  .genesis-intro.is-drive-pending .genesis-headlight { left: var(--lamp-front-x); top: 52%; }
+  .genesis-intro.is-in-view .genesis-rig { animation: genesis-approach var(--drive-duration) linear both; }
+  .genesis-intro.is-in-view .genesis-road-glow { animation: genesis-illumination var(--drive-duration) ease-in-out both; }
+  .genesis-intro.is-in-view .genesis-suspension { animation: genesis-suspension var(--drive-duration) ease-in-out both; }
+  .genesis-intro.is-in-view .genesis-wheel-motion { animation: genesis-wheel-motion var(--drive-duration) ease-out both; }
+  .genesis-intro.is-in-view .genesis-headlight { animation: genesis-lamp-position var(--drive-duration) linear both; }
+  .genesis-intro.is-in-view .genesis-headlight::before { animation: genesis-beam-sweep var(--drive-duration) ease-in-out both; }
+  .genesis-intro.is-in-view .genesis-headlight::after { animation: genesis-lens-glare var(--drive-duration) ease-in-out both; }
+  .genesis-intro.is-in-view .genesis-car { animation: var(--pose-animation) var(--drive-duration) linear both; }
+  .genesis-car-approach { --pose-animation: genesis-front-frame; }
+  .genesis-car-gentle { --pose-animation: genesis-gentle-frame; }
+  .genesis-car-pivot { --pose-animation: genesis-pivot-frame; }
   .genesis-firefly {
     animation: genesis-flight var(--flight-time) ease-in-out var(--flight-delay) infinite alternate;
     animation-play-state: paused;
   }
   .genesis-intro.is-live .genesis-firefly { animation-play-state: running; }
   @keyframes genesis-approach {
-    from { transform: translate(-14%, -23%) scale(.41); }
-    to { transform: none; }
+    0% {
+      left: var(--drive-start-x); top: var(--drive-start-y);
+      transform: translate(-58%, -100%) scale(.16);
+      animation-timing-function: ease-in;
+    }
+    35% { left: 68%; top: 65%; transform: translate(-58%, -100%) scale(.37); }
+    56% { left: calc(var(--drive-end-x) - 5%); top: 78%; transform: translate(-58%, -100%) scale(.72); }
+    70% {
+      left: calc(var(--drive-end-x) - 4%); top: calc(var(--drive-end-y) + 1.5%);
+      transform: translate(-58%, -100%) scale(1.06);
+    }
+    84% {
+      left: calc(var(--drive-end-x) - 1.6%); top: calc(var(--drive-end-y) + .5%);
+      transform: translate(-58%, -100%) scale(1.04);
+      animation-timing-function: ease-out;
+    }
+    100% { left: var(--drive-end-x); top: var(--drive-end-y); transform: translate(-58%, -100%) scale(1); }
   }
   @keyframes genesis-illumination {
-    from { opacity: .24; }
-    to { opacity: 1; }
+    0% { opacity: .42; transform: translateX(-6%) rotate(0); }
+    65% { opacity: .88; transform: translate(0, 2%) rotate(0); }
+    70% { opacity: 1; transform: translate(0, 9%) rotate(2deg); }
+    74% { opacity: .7; transform: translate(3%, -9%) rotate(0); }
+    79% { opacity: .99; transform: translate(8%, 4%) rotate(-2deg); }
+    100% { opacity: .86; transform: translateX(13%) rotate(-4deg); }
+  }
+  @keyframes genesis-suspension {
+    0%, 64%, 100% { transform: none; }
+    70% { transform: translateY(1.25%) rotate(.45deg); }
+    74% { transform: translateY(-1.55%) rotate(-.77deg); }
+    79% { transform: translateY(.64%) rotate(.35deg); }
+    85% { transform: translateY(-.3%) rotate(-.16deg); }
+    92% { transform: none; }
+  }
+  @keyframes genesis-wheel-motion {
+    0%, 94%, 100% { opacity: 0; }
+    47% { opacity: .32; }
+    70%, 79% { opacity: .83; }
+    88% { opacity: .36; }
+  }
+  @keyframes genesis-lamp-position {
+    0%, 69% { left: var(--lamp-front-x); top: 52%; }
+    74%, 75% { left: var(--lamp-gentle-x); top: var(--lamp-gentle-y); }
+    80%, 100% { left: var(--lamp-pivot-x); top: 51%; }
+  }
+  @keyframes genesis-beam-sweep {
+    0% { opacity: calc(var(--lamp-intensity) * .33); transform: translateY(-50%) rotate(70deg) scaleX(.65); }
+    64% { opacity: calc(var(--lamp-intensity) * .53); transform: translateY(-50%) rotate(58deg) scaleX(.8); }
+    70% { opacity: calc(var(--lamp-intensity) * .65); transform: translateY(-50%) rotate(66deg) scaleX(.87); }
+    74% { opacity: calc(var(--lamp-intensity) * .88); transform: translateY(-50%) rotate(37deg) scaleX(1.08); }
+    79% { opacity: calc(var(--lamp-intensity) * .53); transform: translateY(-50%) rotate(50deg) scaleX(.91); }
+    100% { opacity: calc(var(--lamp-intensity) * .39); transform: translateY(-50%) rotate(40deg) scaleX(.88); }
+  }
+  @keyframes genesis-lens-glare {
+    0% { opacity: calc(var(--lamp-intensity) * .58); transform: translate(-50%, -50%) rotate(-13deg) scale(.96); }
+    60% { opacity: calc(var(--lamp-intensity) * .60); transform: translate(-50%, -50%) rotate(-8deg) scale(.95); }
+    70% { opacity: calc(var(--lamp-intensity) * .73); transform: translate(-50%, -43%) rotate(-6deg) scale(1.1); }
+    74% { opacity: var(--lamp-intensity); transform: translate(-50%, -59%) rotate(-4deg) scale(1.43); }
+    79% { opacity: calc(var(--lamp-intensity) * .61); transform: translate(-50%, -45%) rotate(1deg) scale(1.03); }
+    86% { opacity: calc(var(--lamp-intensity) * .48); transform: translate(-50%, -51%) rotate(4deg) scale(.91); }
+    100% { opacity: calc(var(--lamp-intensity) * .32); transform: translate(-50%, -50%) rotate(8deg) scale(.74); }
+  }
+  @keyframes genesis-front-frame {
+    0%, 69% { opacity: 1; }
+    74%, 100% { opacity: 0; }
+  }
+  @keyframes genesis-gentle-frame {
+    0%, 69% { opacity: 0; }
+    74%, 75% { opacity: 1; }
+    80%, 100% { opacity: 0; }
+  }
+  @keyframes genesis-pivot-frame {
+    0%, 75% { opacity: 0; }
+    80%, 100% { opacity: 1; }
   }
   @keyframes genesis-flight {
     0% { opacity: .21; transform: none; }
@@ -1613,8 +1774,8 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
   .fact-button {
     transition: color .24s ease, background .24s ease, border-color .24s ease;
   }
-  .source-group summary, .topic-extra summary { transition: color .22s ease; }
-  :is(.source-group, .topic-extra) summary::before { transition: rotate .26s ease; }
+  .topic-extra summary { transition: color .22s ease; }
+  .topic-extra summary::before { transition: rotate .26s ease; }
   dialog {
     opacity: 0;
     transform: translateY(.8rem) scale(.985);
@@ -1634,7 +1795,7 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 }
 @media (max-width: 44rem) {
   .wrap { width: calc(100% - 2rem); }
-  .hero-inner, .source-groups, .facts-list { grid-template-columns: 1fr; }
+  .hero-inner, .facts-list { grid-template-columns: 1fr; }
   .hero-art { max-width: 32rem; }
   .hero { padding-block: 2.5rem; }
   .topbar-inner, .footer-inner { min-height: 3.7rem; }
@@ -1646,9 +1807,16 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
   .immigration-intro h2 { font-size: clamp(2.5rem, 9vw, 4rem); text-wrap: wrap; }
   .immigration-postcard { width: min(35%, 10rem); }
   .alternative-intro h2 { font-size: clamp(2.7rem, 11vw, 4.6rem); }
-  .genesis-intro { align-items: start; min-height: clamp(20rem, 90vw, 27rem); background-position: 64% 55%; }
+  .genesis-intro {
+    --drive-start-x: 75%;
+    --drive-end-x: 57%;
+    --drive-end-y: 92%;
+    align-items: start;
+    min-height: clamp(20rem, 90vw, 27rem);
+    background-position: 64% 55%;
+  }
   .genesis-intro .topic-intro-copy { width: 100%; }
-  .genesis-rig { width: 93%; right: 0; bottom: 9%; }
+  .genesis-rig { width: 93%; }
   .eurocom-intro { grid-template-columns: minmax(0, 1fr); min-height: auto; }
   .eurocom-visual .topic-portrait { height: min(63vw, 17rem); }
   .heritage-intro { grid-template-columns: minmax(0, 1fr); }
@@ -1702,7 +1870,16 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
   .phonk-track { color: var(--ink); }
   .popular-visual, .celine-song, .heritage-visual, .katajjaniq-diagram, .wendake-places, .immigration-photo, .immigration-postcard,
   .genesis-rig, .genesis-particles, .eurocom-visual, .religion-atmosphere, .religion-photo { display: none; }
-  .category-card, .source-group { break-inside: avoid; }
+  .category-card, .reference-entry { break-inside: avoid; }
+  .sources {
+    break-before: page;
+    padding-block: 2rem 0;
+    font: 12pt/1.15 "Times New Roman", Times, serif;
+  }
+  .sources h2, .sources h3 { font-size: 1em; }
+  .source-groups { max-width: none; }
+  .reference-group h3 { break-after: avoid; }
+  .reference-entry { line-height: 1.15; }
   .facts-list li { break-inside: avoid; }
   .facts-list h4 { height: auto; }
   .fact-button { height: auto; min-height: 0; display: block; padding: 0; border: 0; background: none; }
