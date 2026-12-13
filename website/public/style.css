@@ -148,6 +148,26 @@ body[data-category="masse"] .culture-hero p { color: #c5cbd0; }
 .reflection h2 { max-width: 20ch; }
 .reflection p:not(.eyebrow) { color: #deebff; max-width: 67ch; font-size: 1.075rem; }
 .reflection a { color: #fce19e; justify-self: start; }
+.contributions { margin-block-start: clamp(2.5rem, 6vw, 4.5rem); }
+.contributions h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+.contributions-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: .9rem;
+  margin: 1.2rem 0 0;
+}
+.contributions-list > div {
+  padding: clamp(1rem, 2.6vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: white;
+  break-inside: avoid;
+}
+.contributions-list dt { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; font-weight: 800; }
+.contributions-list dd { margin: 0; }
+.contribution-label { padding: .12rem .48rem; background: var(--navy); color: white; border-radius: .32rem; font-size: .82em; }
+.contribution-definition { margin: .35rem 0 .65rem; color: var(--quiet); font-size: .9rem; }
+
 .sources .section-heading { text-align: center; }
 .source-groups { max-width: 78ch; margin: 2rem auto 0; }
 .reference-group + .reference-group { margin-top: 2rem; }
@@ -184,7 +204,7 @@ body[data-category="masse"] .culture-hero p { color: #c5cbd0; }
 .topic-extra .reference-list { padding: .15rem 1rem .9rem; }
 .sources a, .topic-extra a { color: #234c8f; }
 .footer { border-top: 1px solid var(--line); color: var(--quiet); }
-.footer-inner { padding-block: .75rem; }
+.footer-inner { padding-block: .75rem; flex-wrap: wrap; }
 
 dialog { padding: 0; max-height: calc(100dvh - 2rem); width: min(52rem, calc(100% - 2rem)); max-width: none; border: 1px solid #d1d8e6; border-radius: 1rem; background: white; color: var(--ink); box-shadow: 0 1.3rem 4rem #050d2a54; }
 dialog::backdrop { background: #091326ba; }
@@ -504,6 +524,83 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
   }
   .eurovision-scores li:first-child { border-color: #dd90b1; background: #553149; }
   .eurovision-scores b { color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .castor-stage {
+    --castor-side-space: max(1.7rem, calc((100vw - var(--content)) / 2 - .9rem));
+    --castor-side: clamp(1.35rem, calc((100vw - var(--content)) / 2 - .9rem), 5.75rem);
+    --castor-top-space: clamp(2.4rem, 5.4vw, 4.9rem);
+    --castor-bottom-space: clamp(2.55rem, 5.2vw, 4.6rem);
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    min-width: 0;
+    margin-bottom: 1rem;
+  }
+  .castor-stage > .culture-topic {
+    box-shadow: 0 .32rem 1rem #48280f38, 0 .09rem .3rem #48280f38;
+  }
+  .castor-surround {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+  }
+  .castor-edge, .castor-row { position: absolute; inset: 0; }
+  .castor-edge {
+    --reach: var(--castor-side);
+    --available: var(--castor-side-space);
+    --heading: 0deg;
+  }
+  .castor-edge[data-side="top"] { --reach: calc(var(--castor-top-space) * .68); --available: var(--castor-top-space); }
+  .castor-edge[data-side="right"] { --heading: 90deg; }
+  .castor-edge[data-side="bottom"] { --reach: calc(var(--castor-bottom-space) * .74); --available: var(--castor-bottom-space); --heading: 180deg; }
+  .castor-edge[data-side="left"] { --heading: -90deg; }
+  .castor-row {
+    --span: clamp(3.75rem, 11vw, 10rem);
+    --outset: calc(var(--reach) * .28);
+    --angle: 62deg;
+    --shade: .71;
+    --shadow: 0 .08rem .18rem #3a1d1466;
+  }
+  .castor-row-front {
+    --span: min(clamp(2.75rem, 8.5vw, 8.2rem), calc(var(--reach) * 1.55 + 1.55rem));
+    --outset: calc(var(--reach) * .40);
+    --angle: 47deg;
+    --shade: .97;
+    --shadow: 0 .14rem .13rem #3a1d1466;
+  }
+  .castor-row-loose {
+    --span: clamp(1.55rem, calc(var(--reach) + .65rem), 4.5rem);
+    --outset: calc(var(--reach) * .72);
+    --angle: 77deg;
+    --shade: 1.07;
+    --shadow: .05rem .16rem .18rem #3a1d145c;
+  }
+  .castor-stick {
+    --size: calc(var(--span) * var(--length));
+    --pivot: calc((var(--angle) + var(--lean)) * var(--direction));
+    /* Project the sprite's rotated size onto and across the card edge. */
+    --tangent: calc(var(--size) / 2 * (abs(sin(var(--pivot))) + var(--sprite-ratio) * abs(cos(var(--pivot)))));
+    --normal: calc(var(--size) / 2 * (abs(cos(var(--pivot))) + var(--sprite-ratio) * abs(sin(var(--pivot)))));
+    --rest: min(var(--outset), calc(var(--available) - var(--normal)));
+    position: absolute;
+    width: auto;
+    height: var(--size);
+    max-width: none;
+    transform: translate(-50%, -50%) rotate(var(--heading)) translateY(calc(-1 * var(--rest))) rotate(var(--pivot));
+    filter: brightness(calc(var(--shade) * var(--tone))) drop-shadow(var(--shadow));
+  }
+  body:not([data-topic="queues-de-castor"]) .castor-stick { opacity: 0; }
+  .castor-edge:is([data-side="top"], [data-side="bottom"]) .castor-stick {
+    left: clamp(calc(var(--tangent) - var(--castor-side-space)), var(--along), calc(100% + var(--castor-side-space) - var(--tangent)));
+  }
+  .castor-edge:is([data-side="left"], [data-side="right"]) .castor-stick {
+    top: clamp(calc(var(--tangent) - var(--castor-top-space)), var(--along), calc(100% + var(--castor-bottom-space) - var(--tangent)));
+  }
+  .castor-edge[data-side="top"] .castor-stick { top: 0; }
+  .castor-edge[data-side="right"] .castor-stick { left: 100%; }
+  .castor-edge[data-side="bottom"] .castor-stick { top: 100%; }
+  .castor-edge[data-side="left"] .castor-stick { left: 0; }
 
   [data-topic="queues-de-castor"] .popular-intro {
     background:
@@ -1604,6 +1701,13 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  body:not([data-topic="queues-de-castor"]) .castor-stick {
+    transform: translate(-50%, -50%) rotate(var(--heading)) translateY(var(--size)) rotate(calc(var(--pivot) + 20deg));
+    transition: transform .65s ease-in, opacity .32s ease .14s;
+  }
+  body[data-topic="queues-de-castor"] .castor-stick {
+    transition: transform 1.05s cubic-bezier(.19,.7,.24,1) var(--delay), opacity .35s ease-out var(--delay);
+  }
   body:is([data-category="populaire"], [data-category="autochtone"], [data-category="alternative"], [data-category="immigrante"], [data-category="religieuse"]) { transition: background-color .55s ease, color .32s ease; }
   .religion-intro.is-in-view .religion-photo { animation: heritage-photo-in .77s cubic-bezier(.22,.72,.26,1) both; }
   [data-topic="raelisme"] .religion-intro.is-in-view .religion-atmosphere::after { animation: rael-orbit-in 1.45s ease-out both; }
@@ -1795,6 +1899,8 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 }
 @media (max-width: 44rem) {
   .wrap { width: calc(100% - 2rem); }
+  .castor-stage { --castor-side: .78rem; --castor-side-space: .78rem; }
+  .castor-edge:is([data-side="left"], [data-side="right"]) .castor-row { --angle: 74deg; }
   .hero-inner, .facts-list { grid-template-columns: 1fr; }
   .hero-art { max-width: 32rem; }
   .hero { padding-block: 2.5rem; }
@@ -1842,7 +1948,6 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 @media (max-width: 31rem) {
   .category-grid { grid-template-columns: 1fr; }
   .culture-hero-mark { display: none; }
-  .footer-inner { flex-wrap: wrap; }
   .dialog-footer { padding-inline: .65rem; }
   .topic-intro { grid-template-columns: minmax(0, 1fr); }
   .topic-portrait { width: 100%; height: min(45vw, 11rem); }
@@ -1859,6 +1964,7 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 }
 @media print {
   :root { color-scheme: light; }
+  .castor-surround { display: none; }
   .topbar, .skip-link, .hero-actions, .dialog-header, .dialog-footer, .footer { display: none; }
   .hero, .reflection { background: white; color: black; padding-block: 1rem; }
   .hero *, .reflection * { color: black !important; }

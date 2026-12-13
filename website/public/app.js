@@ -696,6 +696,58 @@ function revealWhenVisible(surface) {
   observer.observe(surface);
 }
 
+function castorStage(article) {
+  const stage = element("div", "", "castor-stage");
+  const surround = element("div", "", "castor-surround");
+  surround.setAttribute("aria-hidden", "true");
+
+  const stickSizes = [[47, 407], [72, 402], [88, 331], [83, 384], [116, 423], [163, 412], [42, 386], [164, 433], [144, 423]];
+  const broadSticks = [2, 4, 5, 6, 8, 9];
+  const slimSticks = [1, 3, 4, 7];
+
+  function addRow(edge, count, kind, sprites) {
+    const row = element("div", "", `castor-row castor-row-${kind}`);
+    for (let index = 0; index < count; index += 1) {
+      const stick = element("img", "", "castor-stick");
+      const direction = Math.random() < .5 ? -1 : 1;
+      // Place each twig within its own stretch of the edge to keep the coverage even.
+      const jitter = .12 + Math.random() * .76;
+      const position = kind === "back"
+        ? (index + jitter * .55) / (count - .45)
+        : (index + jitter) / count;
+      const sprite = sprites[Math.floor(Math.random() * sprites.length)];
+      const [width, height] = stickSizes[sprite - 1];
+      stick.src = `${assetDirectory}populaire/sticks/stick-${sprite}.webp`;
+      stick.alt = "";
+      stick.decoding = "async";
+      stick.draggable = false;
+      stick.width = width;
+      stick.height = height;
+      stick.style.setProperty("--sprite-ratio", width / height);
+      stick.style.setProperty("--along", `${position * 100}%`);
+      stick.style.setProperty("--length", .72 + Math.random() * .49);
+      stick.style.setProperty("--lean", `${Math.random() * 17}deg`);
+      stick.style.setProperty("--direction", direction);
+      stick.style.setProperty("--tone", .93 + Math.random() * .17);
+      stick.style.setProperty("--delay", `${Math.round(position * 165 + Math.random() * 230)}ms`);
+      row.append(stick);
+    }
+    edge.append(row);
+  }
+
+  for (const [side, count] of [["top", 37], ["right", 31], ["bottom", 37], ["left", 31]]) {
+    const edge = element("div", "", "castor-edge");
+    edge.dataset.side = side;
+    addRow(edge, count, "back", broadSticks);
+    addRow(edge, count - 5, "front", [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    addRow(edge, 3, "loose", slimSticks);
+    surround.append(edge);
+  }
+
+  stage.append(surround, article);
+  return stage;
+}
+
 function immigrationScene(intro, photo, image, topic) {
   intro.classList.add("immigration-intro");
   const visual = element("figure", "", "immigration-photo");
@@ -1003,6 +1055,8 @@ function renderCategoryPage(category, entries) {
       cast.setAttribute("aria-hidden", "true");
       stage.append(cast, article);
       page.append(stage);
+    } else if (topic.id === "queues-de-castor") {
+      page.append(castorStage(article));
     } else {
       page.append(article);
     }
