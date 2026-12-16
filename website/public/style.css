@@ -1670,6 +1670,14 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
     padding: 0 clamp(1rem, 4vw, 1.65rem) clamp(1rem, 3vw, 1.5rem);
   }
   .fact-morph-copy p { color: var(--quiet); }
+  .fact-sources {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+  }
+  .fact-sources li + li { margin-block-start: .4rem; }
+  .fact-sources a { color: var(--accent); }
 
   .phonk-stage {
     background:

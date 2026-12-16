@@ -506,7 +506,7 @@ function syncDialogScroll() {
   syncBackgroundMusic();
 }
 
-function showMorphFact(button, heading, description, photo, topic, reference) {
+function showMorphFact(button, heading, description, photo, topic, sourceIndexes, reference) {
   const dialog = element("dialog", "", "fact-morph");
   dialog.setAttribute("aria-labelledby", `${button.id}-heading`);
   dialog.dataset.category = topic.category;
@@ -546,6 +546,14 @@ function showMorphFact(button, heading, description, photo, topic, reference) {
     figure.append(element("figcaption", reference.heading), list, sourceLink(reference.source));
     copy.append(figure);
   }
+  const sources = element("ul", "", "fact-sources");
+  for (const index of sourceIndexes) {
+    const [author, title, url] = topic.sources[index];
+    const item = element("li");
+    item.append(sourceLink([`${author} · ${title.trim()}`, url]));
+    sources.append(item);
+  }
+  copy.append(element("h3", sourceIndexes.length === 1 ? "Source" : "Sources"), sources);
   header.append(title, close);
   panel.append(surface, header, copy);
   dialog.append(panel);
@@ -648,7 +656,7 @@ function showMorphFact(button, heading, description, photo, topic, reference) {
   dialog.classList.add("is-visible");
 }
 
-function renderFact(heading, description, photo, topic, reference) {
+function renderFact(heading, description, photo, topic, sourceIndexes, reference) {
   const card = element("li");
   const label = element("h4");
   const button = element("button", "", "fact-button");
@@ -658,7 +666,7 @@ function renderFact(heading, description, photo, topic, reference) {
   button.id = `fact-${++factCount}`;
   button.type = "button";
   button.setAttribute("aria-haspopup", "dialog");
-  button.addEventListener("click", () => showMorphFact(button, heading, description, photo, topic, reference));
+  button.addEventListener("click", () => showMorphFact(button, heading, description, photo, topic, sourceIndexes, reference));
   label.append(button);
   card.append(label, element("p", description, "fact-print"));
   return card;
@@ -1003,9 +1011,9 @@ function renderTopic(container, topic, titleId, includeOral) {
 
   const facts = element("section", "", "topic-facts");
   const factsList = element("ul", "", "facts-list");
-  topic.facts.forEach(([heading, description, reference], index) => {
+  topic.facts.forEach(([heading, description, sourceIndexes, reference], index) => {
     const photo = factImages[factVisuals[topic.id]?.[index]] ?? window.expo.topicFactVisuals?.[topic.id]?.[index];
-    factsList.append(renderFact(heading, description, photo, topic, reference));
+    factsList.append(renderFact(heading, description, photo, topic, sourceIndexes, reference));
   });
   facts.append(element("h3", "À découvrir"), factsList);
 
@@ -1025,7 +1033,7 @@ function renderTopic(container, topic, titleId, includeOral) {
   container.replaceChildren(lead, signal);
   if (heritageDetail) container.append(heritageDetail);
   if (topic.timeline) container.append(immigrationTimeline(topic.timeline));
-  container.append(facts, connection, personal);
+  container.append(connection, facts, personal);
   if (topic.media && topic.id !== "katajjaniq") {
     const link = sourceLink(topic.media);
     link.className = "media-link";
