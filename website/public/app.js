@@ -37,6 +37,7 @@ const celinePlayer = !pageCategory || pageCategory.id === "populaire" ? createAm
   },
 }) : null;
 const ambientPlayers = [gtaPlayer, celinePlayer].filter(Boolean);
+let activePhonkDemo;
 let factCount = 0;
 const disclosureAnimations = new WeakMap();
 
@@ -47,6 +48,10 @@ document.addEventListener("click", (event) => {
     event.preventDefault();
     toggleDisclosure(details, summary);
   }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && activePhonkDemo) syncBackgroundMusic();
 });
 
 document.addEventListener("click", (event) => {
@@ -352,6 +357,17 @@ function setTopicTheme(surface, topic) {
 
 function syncBackgroundMusic() {
   const presentation = document.querySelector("#topic-dialog[open]");
+  if (activePhonkDemo) {
+    const { audio, button } = activePhonkDemo;
+    const bounds = button.getBoundingClientRect();
+    const showingDemo = presentation
+      ? presentation.contains(button)
+      : document.body.dataset.topic === "phonk" || (bounds.bottom > 0 && bounds.top < window.innerHeight);
+    if (document.hidden || !showingDemo || !button.isConnected) {
+      audio.pause();
+      activePhonkDemo = null;
+    }
+  }
   const isReading = Boolean(presentation || document.querySelector(".fact-morph[open]"));
   phonkPlayer.focus(isReading);
   ambientPlayers.forEach((player) => player.focus(isReading));
@@ -361,7 +377,7 @@ function syncBackgroundMusic() {
     if (level > 0) phonkPlayer.prepare();
     phonkPlayer.approach(level);
     const gtaLevel = presentation.dataset.topic === "gta" ? 1 : 0;
-    phonkPlayer.mix(1 - gtaLevel);
+    phonkPlayer.mix(activePhonkDemo ? 0 : 1 - gtaLevel, Boolean(activePhonkDemo));
     gtaPlayer?.approach(gtaLevel);
     celinePlayer?.approach(presentation.dataset.topic === "celine" ? 1 : 0);
     return;
@@ -382,8 +398,8 @@ function syncBackgroundMusic() {
     return Math.max(0, Math.min(1, 1 - distance / fadeDistance));
   };
   const gtaLevel = levelFor("gta");
-  phonkPlayer.mix(1 - gtaLevel);
-  gtaPlayer?.approach(gtaLevel);
+  phonkPlayer.mix(activePhonkDemo ? 0 : 1 - gtaLevel, Boolean(activePhonkDemo));
+  gtaPlayer?.approach(activePhonkDemo ? 0 : gtaLevel);
   celinePlayer?.approach(levelFor("celine"));
   phonkPlayer.approach(levelFor("phonk"));
 }
@@ -498,6 +514,45 @@ function phonkStage(intro) {
   }, { threshold: 0.15 });
   entrance.observe(stage);
   return stage;
+}
+
+function appendPhonkDemo(personal, { audio: file, title, note, inspiration }) {
+  const audio = element("audio");
+  audio.hidden = true;
+  audio.preload = "none";
+  audio.src = phonkAssets + file;
+
+  const button = element("button", `▶ Blast ${title}`, "button phonk-demo-button");
+  button.type = "button";
+  const status = element("p", "Impossible de lire l’extrait audio.");
+  status.hidden = true;
+  status.setAttribute("role", "status");
+  const demo = { audio, button };
+
+  button.addEventListener("click", () => {
+    status.hidden = true;
+    audio.currentTime = 0;
+    audio.play().catch((error) => {
+      if (error.name !== "AbortError") status.hidden = false;
+    });
+  });
+  audio.addEventListener("play", () => {
+    if (activePhonkDemo !== demo) activePhonkDemo?.audio.pause();
+    activePhonkDemo = demo;
+    syncBackgroundMusic();
+  });
+  const releaseBackgroundMusic = () => {
+    if (activePhonkDemo !== demo || !(audio.paused || audio.ended || audio.error)) return;
+    activePhonkDemo = null;
+    syncBackgroundMusic();
+  };
+  audio.addEventListener("pause", releaseBackgroundMusic);
+  audio.addEventListener("ended", releaseBackgroundMusic);
+  audio.addEventListener("error", releaseBackgroundMusic);
+
+  const credit = element("p", note);
+  credit.append(" ", sourceLink(inspiration));
+  personal.append(button, audio, status, credit);
 }
 
 function syncDialogScroll() {
@@ -1018,13 +1073,14 @@ function renderTopic(container, topic, titleId, includeOral) {
   facts.append(element("h3", "À découvrir"), factsList);
 
   const connection = element("section", "", "topic-connection");
-  connection.append(element("h3", "Au Québec et au Canada"), element("p", topic.local));
+  connection.append(element("h3", topic.connectionHeading ?? "Au Québec et au Canada"), element("p", topic.local));
 
   const personal = element("aside", "", "topic-personal");
   personal.append(element("h3", `Lien personnel · ${topic.author}`));
   for (const paragraph of [topic.personal].flat()) {
     personal.append(element("p", paragraph));
   }
+  if (topic.demo) appendPhonkDemo(personal, topic.demo);
 
   const lead = topic.id === "phonk" ? phonkStage(intro) : intro;
   const heritageDetail = topic.id === "katajjaniq"

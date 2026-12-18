@@ -381,6 +381,14 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 .fact-print { display: none; }
 .topic-personal { border-inline-start: .25rem solid var(--accent); padding: .55rem .85rem; background: var(--tint); }
 .topic-personal p + p { margin-block-start: .65rem; }
+.phonk-demo-button {
+  min-height: 3.5rem;
+  margin-block: .75rem;
+  padding: .8rem 1.4rem;
+  background: var(--accent);
+  color: #101116;
+}
+.phonk-demo-button:hover { filter: brightness(1.13); }
 .topic-connection p, .facts-list p { color: var(--quiet); }
 .topic-extra { border: 1px solid var(--line); border-radius: .6rem; }
 .topic-extra p { padding: 0 1rem .85rem; }
@@ -1973,7 +1981,7 @@ dialog.is-presenting { width: min(66rem, calc(100% - 2rem)); }
 @media print {
   :root { color-scheme: light; }
   .castor-surround { display: none; }
-  .topbar, .skip-link, .hero-actions, .dialog-header, .dialog-footer, .footer { display: none; }
+  .topbar, .skip-link, .hero-actions, .dialog-header, .dialog-footer, .footer, .phonk-demo-button { display: none; }
   .hero, .reflection { background: white; color: black; padding-block: 1rem; }
   .hero *, .reflection * { color: black !important; }
   .hero-art, .culture-more { display: none; }

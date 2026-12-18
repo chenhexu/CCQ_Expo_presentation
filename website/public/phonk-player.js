@@ -239,9 +239,10 @@ function createPhonkPlayer(directory, onTrackChange, { enabled, preloadTrack, on
       else refresh(true);
       return userPaused;
     },
-    mix(level) {
+    mix(level, immediate = false) {
       mixLevel = Math.max(0, Math.min(1, level));
-      refresh();
+      if (immediate && !mixLevel) muteNow();
+      else refresh();
     },
   };
 }
