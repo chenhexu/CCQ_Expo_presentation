@@ -116,7 +116,6 @@ window.expo = {
       ],
       demo: {
         audio: "back2back.mp3",
-        title: "« BACK2BACK »",
         note: "L’extrait vient de « BACK2BACK », de STRLGHT et ROONIN. C’est du drift phonk, un des styles dans le mélange du phonk brésilien. J’ai remarqué que le drift phonk donne plus d’impact aux mots. Dans les Shorts, je trouve le phonk brésilien viral plus percutant.",
         inspiration: ["Vidéo qui a inspiré le défi", "https://www.youtube.com/shorts/rfYiMeLMqxs"],
       },

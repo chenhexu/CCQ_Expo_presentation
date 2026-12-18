@@ -2,8 +2,9 @@
 <html lang="fr-CA">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111e35">
+  <meta name="theme-color" content="#061329">
   <meta name="description" content="Douze découvertes à travers six cultures vécues au Québec et au Canada. Un carnet culturel de Chenhe et Henry.">
   <title>Expo culturelle · Chenhe et Henry</title>
   <link rel="stylesheet" href="style.css">
@@ -14,12 +15,23 @@
 </head>
 <body>
   <a class="skip-link" href="#galerie">Aller à l’exposition</a>
-  <header class="topbar">
+  <header class="topbar masthead">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">✳</span> Carnet CCQ</a>
+      <a class="brand" href="#accueil"><svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M22 36Q14 29 3 30V12Q11 12 16 16M22 36Q30 29 41 30V12Q33 12 28 16M22 36V22" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M22 1Q23 11 32 11Q23 12 22 21Q21 12 12 11Q21 11 22 1" fill="currentColor"/>
+        </svg>Carnet CCQ</a>
       <nav aria-label="Navigation principale">
         <a href="#galerie">L’exposition</a>
+        <a href="#contributions">Contributions</a>
         <a href="#sources">Sources</a>
+        <a class="repo-link" href="https://github.com/chenhexu/CCQ_Expo_presentation" target="_blank" rel="noopener noreferrer" aria-label="Code source sur GitHub">
+          <span>GitHub</span>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a>
+        <a class="coffee-link" href="coffee.html" aria-label="Buy me a coffee" title="Buy me a coffee">
+          <span aria-hidden="true">☕</span><span class="coffee-label">Buy me a coffee</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -29,17 +41,18 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Culture et citoyenneté québécoise</p>
-          <h1 id="site-title">Expo<br><em>culturelle.</em></h1>
+          <h1 id="site-title" aria-label="Expo culturelle"><span class="title-start">Ex</span>po<span class="constellation" aria-hidden="true">✦</span><br><em><span class="title-start">cu</span>lturelle.</em></h1>
           <p class="hero-description">De la voix de Céline Dion aux rues de Wendake, douze découvertes sur les cultures qui se croisent au Québec et au Canada.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#galerie">Explorer le carnet</a>
-            <button class="button button-ghost" id="start-presentation" type="button" hidden>Mode présentation</button>
+            <a class="button button-primary" href="#galerie">Explorer le carnet
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+            </a>
           </div>
-          <p class="byline">Par Chenhe et Henry · <a href="#contributions">Textes de l’exposition · AIA</a></p>
+          <p class="byline">Par Chenhe et Henry · <a href="#contributions">Exposition Global · AIA</a></p>
         </div>
         <figure class="hero-art">
           <img src="assets/montreal.webp" width="1350" height="900" alt="Collage illustré de Montréal et du fleuve Saint-Laurent à la tombée du jour" fetchpriority="high">
-          <figcaption>Montréal et le Saint-Laurent · Illustration</figcaption>
+          <div class="snow" aria-hidden="true"></div>
         </figure>
       </div>
     </section>
@@ -69,7 +82,7 @@
           <dt>Textes de l’exposition <span class="contribution-label">AIA</span></dt>
           <dd>
             <p class="contribution-definition">Aidé de l’intelligence artificielle</p>
-            <p>Chenhe et Henry ont apporté les idées, les exemples, les paragraphes d’informations, les liens personnels dans leurs notes et leur diaporama. ChatGPT (OpenAI (GPT-6.2 Sol et GPT-6 Luna)) a aidé à trouver des sources et reformulé certains passages pour le site. ChatGPT a également créé les médiagraphies des sources à partir des sources. Henry et Chenhe ont vérifié toute information générée par l’IA à leur capacité.</p>
+            <p>Chenhe et Henry ont apporté les idées, les exemples, les paragraphes d’informations, les liens personnels dans leurs notes et leur diaporama. ChatGPT (OpenAI (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Luna)) a aidé à trouver des sources et reformulé certains passages pour le site. ChatGPT a également créé les médiagraphies des sources à partir des sources. Henry et Chenhe ont vérifié toute information générée par l’IA à leur capacité.</p>
           </dd>
         </div>
         <div>
@@ -83,19 +96,23 @@
     </section>
 
     <section id="sources" class="wrap sources" aria-labelledby="sources-title">
-      <div class="section-heading">
-        <h2 id="sources-title">MÉDIAGRAPHIE</h2>
-      </div>
-      <div id="source-groups" class="source-groups"></div>
+      <h2 id="sources-title">MÉDIAGRAPHIE</h2>
+      <details id="bibliography" class="bibliography topic-extra">
+        <summary>Afficher les références</summary>
+        <div id="source-groups" class="source-groups" tabindex="0" role="region" aria-label="Références de la médiagraphie"></div>
+        <noscript><p>Active JavaScript pour afficher la médiagraphie.</p></noscript>
+      </details>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>Expo culturelle · Chenhe et Henry</span>
-      <a href="#contributions">Textes de l’exposition · AIA</a>
+      <a href="https://github.com/chenhexu/CCQ_Expo_presentation" target="_blank" rel="noopener noreferrer">Code source sur GitHub</a>
+      <a href="#contributions">Exposition Global · AIA</a>
       <a href="#accueil">Retour en haut</a>
     </div>
+    <p class="wrap footer-license" id="licence">Code sous <a href="LICENSE.txt">licence MIT, avec extra cannelle</a>. La queue de castor est vendue séparément.</p>
   </footer>
 
 </body>

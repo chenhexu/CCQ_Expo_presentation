@@ -44,7 +44,7 @@ const disclosureAnimations = new WeakMap();
 document.addEventListener("click", (event) => {
   const summary = event.target.closest("summary");
   const details = summary?.parentElement;
-  if (details?.matches("details") && !event.target.closest("a, button, input")) {
+  if (details?.matches("details:not(.bibliography)") && !event.target.closest("a, button, input")) {
     event.preventDefault();
     toggleDisclosure(details, summary);
   }
@@ -336,6 +336,17 @@ function renderMediagraphy() {
     section.append(element("h3", `${groups.childElementCount + 1}. ${title}`), sourceList(entries));
     groups.append(section);
   }
+
+  const bibliography = document.querySelector("#bibliography");
+  let wasOpen;
+  window.addEventListener("beforeprint", () => {
+    wasOpen ??= bibliography.open;
+    bibliography.open = true;
+  });
+  window.addEventListener("afterprint", () => {
+    if (wasOpen !== undefined) bibliography.open = wasOpen;
+    wasOpen = undefined;
+  });
 }
 
 function photoImage(photo, className) {
@@ -516,13 +527,13 @@ function phonkStage(intro) {
   return stage;
 }
 
-function appendPhonkDemo(personal, { audio: file, title, note, inspiration }) {
+function appendPhonkDemo(personal, { audio: file, note, inspiration }) {
   const audio = element("audio");
   audio.hidden = true;
   audio.preload = "none";
   audio.src = phonkAssets + file;
 
-  const button = element("button", `▶ Blast ${title}`, "button phonk-demo-button");
+  const button = element("button", "▶ Blast Phonk", "button phonk-demo-button");
   button.type = "button";
   const status = element("p", "Impossible de lire l’extrait audio.");
   status.hidden = true;
@@ -1315,5 +1326,4 @@ if (pageCategory) {
 } else {
   renderGallery();
   renderMediagraphy();
-  setupPresentation(topics);
 }

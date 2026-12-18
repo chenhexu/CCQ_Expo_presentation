@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061329">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Buy me a coffee · Carnet CCQ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="coffee.css">
+  <script defer src="coffee.js"></script>
+</head>
+<body class="coffee-page">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span> Carnet CCQ</a>
+      <a class="coffee-home" href="index.html">Retour au carnet <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap cafe">
+    <header class="cafe-intro">
+      <div class="cafe-icon" aria-hidden="true">☕</div>
+      <p class="eyebrow">Le café du carnet</p>
+      <h1>Buy me a coffee</h1>
+      <p>Un petit café pour Chenhe et Henry après leur expo.</p>
+    </header>
+
+    <div class="cafe-grid">
+      <div class="cafe-checkout">
+        <ol class="cafe-progress" aria-label="Étapes">
+          <li aria-current="step">Montant</li>
+          <li>Message</li>
+          <li>Carte</li>
+          <li>Reçu</li>
+        </ol>
+
+        <section class="cafe-panel" id="coffee-amount" aria-labelledby="amount-title">
+          <h2 id="amount-title" tabindex="-1">Offrir des cafés</h2>
+          <p>3&nbsp;$ par café</p>
+          <fieldset class="cafe-amounts">
+            <legend>Combien de cafés?</legend>
+            <label><input type="radio" name="coffee-count" value="1" checked><span>1 café <strong>3&nbsp;$</strong></span></label>
+            <label><input type="radio" name="coffee-count" value="3"><span>3 cafés <strong>9&nbsp;$</strong></span></label>
+            <label><input type="radio" name="coffee-count" value="5"><span>5 cafés <strong>15&nbsp;$</strong></span></label>
+          </fieldset>
+          <button class="button button-primary" type="button" id="to-message" disabled>Continuer <span aria-hidden="true">→</span></button>
+          <noscript><p>Active JavaScript pour continuer.</p></noscript>
+        </section>
+
+        <section class="cafe-panel" id="coffee-message" aria-labelledby="message-title" hidden>
+          <h2 id="message-title" tabindex="-1">Un mot pour l’équipe</h2>
+          <p>Choisis un pseudo et laisse un petit mot.</p>
+          <div class="cafe-fields">
+            <label>Pseudo (facultatif)<input id="supporter-alias" type="text" maxlength="40" placeholder="Un Jedi de passage" autocomplete="off"></label>
+            <label>Message (facultatif)<textarea id="supporter-note" rows="3" maxlength="180" placeholder="Bonne présentation!" autocomplete="off"></textarea></label>
+          </div>
+          <div class="cafe-actions">
+            <button class="button cafe-back" type="button" data-coffee-step="0">Retour</button>
+            <button class="button button-primary" type="button" id="to-card">Passer à la carte <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="cafe-panel" id="coffee-card" aria-labelledby="card-title" hidden>
+          <h2 id="card-title" tabindex="-1">Carte de démonstration</h2>
+          <p>Total <strong id="coffee-total"></strong></p>
+          <p class="cafe-warning" id="card-warning"><strong>Utilise des données inventées.</strong> N’entre aucune vraie information de carte. Choisis 12 chiffres pour compléter le numéro, puis invente une date au format MM/AA et un code à 3 chiffres.</p>
+          <form class="cafe-fields" id="coffee-card-form" autocomplete="off" aria-describedby="card-warning">
+            <label>Nom fictif sur la carte (facultatif)<input id="demo-cardholder" type="text" placeholder="Camille Café" maxlength="40" autocomplete="off"></label>
+            <label>
+              Numéro de démonstration (12 chiffres après 0000)
+              <span class="cafe-card-number">
+                <span aria-hidden="true">0000</span>
+                <input id="demo-card-number" inputmode="numeric" maxlength="14" placeholder="1234 5678 9012" autocomplete="off" required>
+              </span>
+            </label>
+            <div class="cafe-card-fields">
+              <label>Expiration<input id="demo-card-expiry" inputmode="numeric" maxlength="5" placeholder="MM/AA" autocomplete="off" required></label>
+              <label>Code de sécurité<input id="demo-card-code" inputmode="numeric" maxlength="3" placeholder="123" autocomplete="off" required></label>
+            </div>
+            <p class="cafe-error" id="coffee-error" role="alert" hidden>Vérifie les 12 chiffres, la date au format MM/AA (mois de 01 à 12) et le code à 3 chiffres.</p>
+            <div class="cafe-actions">
+              <button class="button cafe-back" type="button" data-coffee-step="1">Retour</button>
+              <button class="button button-primary" type="submit">Valider le café</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="cafe-panel cafe-receipt" id="coffee-receipt" aria-labelledby="receipt-title" hidden>
+          <div class="cafe-receipt-mark" aria-hidden="true">✓</div>
+          <h2 id="receipt-title" tabindex="-1">Café virtuel servi!</h2>
+          <p id="coffee-receipt-summary"></p>
+          <p class="cafe-receipt-note" id="coffee-receipt-note" hidden></p>
+          <p class="cafe-warning"><strong>C’était une blague.</strong> Aucun paiement n’a été effectué. Tes saisies ne sont ni envoyées ni enregistrées par cette page. Les champs ont été effacés.</p>
+          <div class="cafe-actions">
+            <button class="button cafe-back" type="button" id="coffee-restart">Recommencer</button>
+            <a class="button button-primary" href="index.html">Retour au carnet</a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="cafe-guestbook" aria-labelledby="coffee-log-title">
+        <h2 id="coffee-log-title">Livre d’or</h2>
+      <ul class="coffee-log">
+        <li>
+          <div class="coffee-entry"><strong>Maya</strong><span data-coffee-donation hidden>5&nbsp;$</span></div>
+          <p>«&nbsp;Pour accompagner ma queue de castor. J’ai pris cannelle et sucre!&nbsp;»</p>
+        </li>
+        <li>
+          <div class="coffee-entry"><strong>Émile</strong><span data-coffee-donation hidden>3&nbsp;$</span></div>
+          <p>«&nbsp;J’ai cliqué sur Blast Phonk. Mon casque était à fond. L’aura est montée, le volume a baissé.&nbsp;»</p>
+        </li>
+        <li>
+          <div class="coffee-entry"><strong>Noor</strong><span data-coffee-donation hidden>6&nbsp;$</span></div>
+          <p>«&nbsp;Je suis venue pour Céline et je repars avec Wendake sur ma liste.&nbsp;»</p>
+        </li>
+        <li>
+          <div class="coffee-entry"><strong>Un Jedi en visite</strong><span data-coffee-donation hidden>4&nbsp;$</span></div>
+          <p>«&nbsp;Que la Force soit avec vous demain. Elle n’a pas réussi à faire mon café.&nbsp;»</p>
+        </li>
+      </ul>
+      </aside>
+    </div>
+
+    <section class="cafe-parody" aria-labelledby="parody-title">
+      <h2 id="parody-title">Les sponsors de 100% vrai</h2>
+      <ul class="cafe-sponsors">
+        <li><img src="assets/coffee/spotify.svg" width="36" height="36" alt="">Spotify</li>
+        <li><img src="assets/coffee/github.svg" width="36" height="36" alt="">GitHub</li>
+        <li><img src="assets/coffee/firefox.svg" width="36" height="36" alt="">Firefox</li>
+      </ul>
+      <p class="cafe-sponsor-note">Marques citées sans affiliation.</p>
+      <h3>Ce qu’ils ont TOUJOURS dit</h3>
+      <div class="cafe-quotes">
+        <figure>
+          <blockquote>«&nbsp;J’ai visité les six cultures. Pour le café, je repasserai.&nbsp;»</blockquote>
+          <figcaption>Céline Dion · 2018</figcaption>
+        </figure>
+        <figure>
+          <blockquote>«&nbsp;Il me faut trois cafés pour comprendre la relativité. Quatre pour comprendre le phonk.&nbsp;»</blockquote>
+          <figcaption>Albert Einstein · 1955</figcaption>
+        </figure>
+        <figure>
+          <blockquote>«&nbsp;Être ou ne pas être… sur la liste des donateurs chimérique.&nbsp;»</blockquote>
+          <figcaption>William Shakespeare · 1600</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p class="wrap footer-license" id="licence">Code sous <a href="LICENSE.txt">licence MIT, avec extra cannelle</a>. La queue de castor est vendue séparément.</p>
+  </footer>
+</body>
+</html>
