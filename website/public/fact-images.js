@@ -373,14 +373,11 @@ window.factImages = {
     "height": 552
   },
   "gta-vice-city": {
-    "file": "gta-vice-city.webp",
-    "caption": "Le panneau de Vice City au coucher du soleil, dans Grand Theft Auto VI.",
-    "author": "ROCKSTAR GAMES",
-    "license": "Capture officielle",
-    "licenseUrl": "",
-    "source": "https://www.rockstargames.com/VI/media/screenshots",
-    "width": 1740,
-    "height": 979
+    "asset": "decouvrir/florida-vs-gta-vi.jpeg",
+    "caption": "Comparaison entre une ville de Floride et Vice City dans Grand Theft Auto VI.",
+    "author": "[ANONYME]",
+    "width": 495,
+    "height": 619
   },
   "g90": {
     "file": "g90.webp",

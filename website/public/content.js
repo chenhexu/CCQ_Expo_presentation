@@ -53,7 +53,7 @@ window.expo = {
     phonk: [
       { asset: "phonk/funk-abnormal.webp", width: 447, height: 447, caption: "Pochette d’un morceau de la sélection phonk/funk de l’exposition." },
       { asset: "phonk/montagem-pegadora.webp", width: 240, height: 240, caption: "Pochette de « MONTAGEM PEGADORA », un exemple du son phonk/funk viral." },
-      { asset: "phonk/passo-reference.webp", width: 692, height: 1100, caption: "Illustration associée au morceau « PASSO BEM SOLTO »." },
+      { asset: "phonk/passo-bem-solto-atlxs.jpg", width: 250, height: 250, caption: "Pochette de « Passo Bem Solto » d’ATLXS." },
     ],
   },
   categories: [
@@ -323,13 +323,13 @@ window.expo = {
       ],
     },
     {
-      id: "jedisme", category: "religieuse", author: "Henry", title: "Le jédisme",
+      id: "jedisme", category: "religieuse", author: "Henry", title: "Le jediisme",
       tagline: "D’un film à un culte réel.",
       place: "Canada, recensement de 2001", signal: "≈ 21 000", signalText: "réponses « Jedi » au recensement, selon des témoignages parlementaires",
-      local: "Le jédisme emprunte des idées à l’univers de Star Wars et les transpose dans la vie quotidienne. Au Canada, son exemple le plus visible vient du recensement de 2001. Des parlementaires ont ensuite évoqué environ 21 000 réponses « Jedi » en discutant de la fiabilité des réponses au questionnaire. Le chiffre montre comment une référence culturelle peut entrer dans des données officielles. Pour comprendre ce que signifie une réponse, il faudrait aussi savoir ce que la personne entend par « Jedi » dans sa vie. La doctrine du Temple of the Jedi Order donne un exemple de la façon dont un groupe définit sa pratique.",
+      local: "Le jediisme emprunte des idées à l’univers de Star Wars et les transpose dans la vie quotidienne. Au Canada, son exemple le plus visible vient du recensement de 2001. Des parlementaires ont ensuite évoqué environ 21 000 réponses « Jedi » en discutant de la fiabilité des réponses au questionnaire. Le chiffre montre comment une référence culturelle peut entrer dans des données officielles. Pour comprendre ce que signifie une réponse, il faudrait aussi savoir ce que la personne entend par « Jedi » dans sa vie. La doctrine du Temple of the Jedi Order donne un exemple de la façon dont un groupe définit sa pratique.",
       personal: [
         "Star Wars est une culture de masse qui nous rappelle notre enfance et nous donne un sentiment de nostalgie. Lorsque cette culture est devenue une religion, nous avons trouvé très intéressant de voir notre film préféré devenir une réalité.",
-        "Personnellement, le jédisme offre une autre option que les religions traditionnelles. On ne parle pas de la création du monde. En fait, c’est comme un guide moral. Mon lien personnel est que cette pratique n’a pas les mêmes rites culturels que le bouddhisme, mais possède les mêmes qualités et valeurs, comme la compassion, la discipline et la recherche de la paix. Pour moi et Chenhe, ça correspond très bien à ce dont on a besoin. La discipline nous aide à éviter la procrastination, la compassion est encouragée à l’IB et la paix nous rappelle d’essayer de trouver un équilibre entre l’école et nos passe-temps.",
+        "Personnellement, le jediisme offre une autre option que les religions traditionnelles. On ne parle pas de la création du monde. En fait, c’est comme un guide moral. Mon lien personnel est que cette pratique n’a pas les mêmes rites culturels que le bouddhisme, mais possède les mêmes qualités et valeurs, comme la compassion, la discipline et la recherche de la paix. Pour moi et Chenhe, ça correspond très bien à ce dont on a besoin. La discipline nous aide à éviter la procrastination, la compassion est encouragée à l’IB et la paix nous rappelle d’essayer de trouver un équilibre entre l’école et nos passe-temps.",
       ],
       facts: [
         ["De Star Wars à une pratique réelle", "Le Temple of the Jedi Order s’inspire de l’ordre Jedi et de l’idée de la Force. Le groupe présente les récits de fiction comme des moyens de communiquer des idées applicables à la vie quotidienne. Henry y voit aussi des ressemblances avec le bouddhisme et le judaïsme.", [1]],
